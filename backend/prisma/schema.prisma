@@ -1,0 +1,112 @@
+// Prisma Schema for Hotel Monitoring System
+// SQLite compatible — uses String fields instead of enums
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ─── USER MODEL ──────────────────────────────────────────────────────────────
+// role: "USER" | "ADMIN" | "STAFF"
+model User {
+  id           Int           @id @default(autoincrement())
+  name         String
+  email        String        @unique
+  password     String
+  phone        String?
+  role         String        @default("USER")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  
+  reservations Reservation[]
+  reports      MaintenanceReport[]
+
+  @@map("users")
+}
+
+// ─── ROOM MODEL ───────────────────────────────────────────────────────────────
+// type: "STANDARD" | "DELUXE" | "SUITE" | "PRESIDENTIAL" | "FAMILY"
+model Room {
+  id            Int           @id @default(autoincrement())
+  roomNumber    String        @unique
+  type          String        @default("STANDARD")
+  description   String?
+  pricePerNight Float
+  capacity      Int
+  amenities     String        // Comma-separated: "WiFi,TV,Air Conditioning"
+  imageUrl      String?
+  isAvailable   Boolean       @default(true)
+  floor         Int           @default(1)
+  status        String        @default("AVAILABLE") // AVAILABLE, OCCUPIED, MAINTENANCE
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  
+  reservations  Reservation[]
+  maintHistory  MaintenanceReport[]
+
+  @@map("rooms")
+}
+
+// ─── RESERVATION MODEL ────────────────────────────────────────────────────────
+// status: "PENDING" | "APPROVED" | "CANCELLED" | "COMPLETED" | "CHECKED_IN"
+model Reservation {
+  id             Int      @id @default(autoincrement())
+  userId         Int
+  roomId         Int
+  checkIn        DateTime
+  checkOut       DateTime
+  totalAmount    Float
+  status         String   @default("PENDING")
+  guestCount     Int      @default(1)
+  specialRequest String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  // Relations
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  room     Room      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  payments Payment[]
+
+  @@map("reservations")
+}
+
+// ─── PAYMENT MODEL ────────────────────────────────────────────────────────────
+// paymentStatus: "PAID" | "PENDING" | "PARTIAL"
+model Payment {
+  id            Int      @id @default(autoincrement())
+  reservationId Int
+  amount        Float
+  method        String   @default("CASH") // CASH, CARD, TRANSFER
+  status        String   @default("PENDING")
+  reference     String?
+  paidAt        DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  reservation   Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+
+  @@map("payments")
+}
+
+// ─── MAINTENANCE & COMPLAINTS ───────────────────────────────────────────────
+model MaintenanceReport {
+  id          Int      @id @default(autoincrement())
+  roomId      Int
+  userId      Int?      // The user/staff who reported it
+  issue       String
+  priority    String   @default("LOW") // LOW, MEDIUM, HIGH, URGENT
+  status      String   @default("PENDING") // PENDING, IN_PROGRESS, RESOLVED
+  recordedAt  DateTime @default(now())
+  resolvedAt  DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  room        Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  reportedBy  User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@map("maintenance_reports")
+}

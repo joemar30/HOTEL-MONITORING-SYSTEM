@@ -1,0 +1,176 @@
+/* MyReservations Page */
+.my-res-page { padding: var(--space-8) 0 var(--space-16); }
+
+.my-res-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* Filter Tabs */
+.res-filter-tabs {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2);
+}
+
+.res-tab {
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: none;
+  color: var(--color-text-2);
+  font-size: 0.83rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.res-tab:hover { background: var(--color-bg-3); color: var(--color-text); }
+.res-tab.active { background: var(--color-gold-glow); color: var(--color-gold); font-weight: 600; }
+
+.tab-icon-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Reservation Cards */
+.reservations-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.res-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  overflow: hidden;
+  transition: all var(--transition);
+}
+
+.res-card:hover {
+  border-color: var(--color-border-gold);
+  box-shadow: var(--shadow-gold);
+}
+
+/* Visual strip */
+.res-card-visual {
+  width: 100px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(212,175,55,0.03));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-right: 1px solid var(--color-border);
+}
+
+.res-room-num {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-gold);
+}
+
+.res-room-type {
+  font-size: 0.68rem;
+  color: var(--color-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+/* Info */
+.res-card-info {
+  flex: 1;
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.res-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.res-room-name {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  margin-bottom: 3px;
+}
+
+.res-room-num-small { color: var(--color-text-3); font-size: 0.9rem; }
+
+.res-booked-at { font-size: 0.8rem; color: var(--color-text-3); }
+
+/* Dates */
+.res-dates {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  background: var(--color-bg-3);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+}
+
+.res-date-block { text-align: center; }
+.res-date-label { display: block; font-size: 0.7rem; color: var(--color-text-3); text-transform: uppercase; letter-spacing: 0.05em; }
+.res-date-val { display: block; font-weight: 600; font-size: 0.88rem; margin-top: 2px; }
+
+.res-nights {
+  flex: 1;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--color-text-2);
+  font-weight: 600;
+  border-left: 1px dashed var(--color-border);
+  border-right: 1px dashed var(--color-border);
+  padding: 0 var(--space-4);
+}
+
+/* Footer */
+.res-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.res-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: 0.83rem;
+  color: var(--color-text-2);
+  flex-wrap: wrap;
+}
+
+.res-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 640px) {
+  .res-card { flex-direction: column; }
+  .res-card-visual { width: 100%; height: 80px; flex-direction: row; border-right: none; border-bottom: 1px solid var(--color-border); }
+  .res-dates { flex-direction: column; }
+  .res-nights { border: none; }
+}
